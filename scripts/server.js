@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = Number(process.env.PORT) || 3000;
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname, '..');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -18,7 +18,7 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
 };
 
-const server = http.createServer((req, res) => {
+function handleRequest(req, res) {
   const urlPath = (req.url || '/').split('?')[0];
   const safePath = path.normalize(urlPath === '/' ? '/index.html' : urlPath).replace(/^(\.\.[/\\])+/, '');
   const filePath = path.join(ROOT, safePath);
@@ -48,8 +48,13 @@ const server = http.createServer((req, res) => {
 
     fs.createReadStream(filePath).pipe(res);
   });
-});
+}
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Chai Bikki scroll animation running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  const server = http.createServer(handleRequest);
+  server.listen(PORT, '127.0.0.1', () => {
+    console.log(`Chai Bikki scroll animation running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = handleRequest;

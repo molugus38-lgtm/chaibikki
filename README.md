@@ -6,7 +6,7 @@ A 72-frame seamless canvas scroll animation paired with the full **ChaiBikki** s
 
 - `index.html` — Scroll animation stage, transparent navigation bar, storefront sections, bag drawer, and interactive checkout
 - `styles.css` — Scroll stage, transparent navbar, and layout styles (paired with Tailwind CSS CDN)
-- `app.js` — 72-frame preloader, high-DPI `contain` canvas renderer, and damped scroll interpolation
+- `js/app.js` — 72-frame preloader, high-DPI `contain` canvas renderer, and damped scroll interpolation (kept in `js/` so Vercel does not auto-detect it as a Node.js entrypoint)
 - `scripts/server.js` — Zero-dependency Node.js local static server with image caching (kept in `scripts/` so Vercel serves the static site directly without invoking a serverless function)
 - `images/` — Local high-resolution product and tasting bar photographs
 - `ezgif-frame-001.jpg` … `ezgif-frame-072.jpg` — Animation frame sequence

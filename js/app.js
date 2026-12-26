@@ -1,10 +1,17 @@
 (() => {
+  // Never execute browser DOM logic in a non-browser / Node.js environment
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return;
+  }
+
   const FRAME_COUNT = 72;
   const FRAME_PREFIX = 'ezgif-frame-';
   const FRAME_EXT = '.jpg';
 
-  const canvas = document.getElementById('frame-canvas');
-  const ctx = canvas.getContext('2d', { alpha: false });
+  function startScrollAnimation() {
+    const canvas = document.getElementById('frame-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: false });
   const scrollTrack = document.getElementById('scroll-track');
   const loader = document.getElementById('loader');
   const loaderBar = document.getElementById('loader-bar');
@@ -251,5 +258,12 @@
     loader.classList.add('is-hidden');
   }
 
-  init();
+    init();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startScrollAnimation, { once: true });
+  } else {
+    startScrollAnimation();
+  }
 })();
